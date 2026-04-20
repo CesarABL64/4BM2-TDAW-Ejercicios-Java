@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detectar si hay números pares o no</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #1f2937;
+        }
+
+        .contenedor {
+            max-width: 540px;
+            margin: 60px auto;
+            background-color: #ffffff;
+            border: 1px solid #dbe2ea;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        #resultado {
+            margin-top: 16px;
+            font-size: 1.05rem;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Detectar si hay números pares o no</h1>
+        <p id="resultado"></p>
+    </div>
+
+    <script type="text/javascript">
+        let numero1 = parseInt(prompt("Ingrese un número: "));
+        let resultado = document.getElementById("resultado");
+
+        if (isNaN(numero1)) {
+            resultado.textContent = "Ingrese números válidos";
+        }
+        else {
+            if (numero1 % 2 == 0) {
+                resultado.textContent = "El número " + numero1 + " es par.";
+            }
+            else {
+                resultado.textContent = "El número " + numero1 + " no es par.";
+            }
+        }
+    </script>
+</body>
+</html>

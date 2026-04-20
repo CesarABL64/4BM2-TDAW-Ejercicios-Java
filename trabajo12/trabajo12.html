@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo 12</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #1f2937;
+        }
+
+        .contenedor {
+            max-width: 760px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            border: 1px solid #dbe2ea;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: fit-content;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2563eb;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .vectores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .grupo-vector {
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+            background-color: #f8fafc;
+        }
+
+        .grupo-vector h2 {
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+
+        .campo-vector {
+            margin-bottom: 10px;
+        }
+
+        #resultado {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #eef4ff;
+        }
+
+        .resultado {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #eef4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Formulario de vectores</h1>
+
+        <form method="get">
+            <div>
+                <label for="dimension">Ingrese la dimensión n:</label>
+                <input type="number" id="dimension" name="dimension" min="1" required>
+            </div>
+            <button type="submit">Crear campos</button>
+        </form>
+
+        <script type="text/javascript">
+            const parametros = new URLSearchParams(window.location.search);
+            const dimension = parseInt(parametros.get("dimension"));
+
+            if (!isNaN(dimension) && dimension > 0) {
+                let formHtml = "<form method='get'>";
+                formHtml += "<input type='hidden' name='dimension' value='" + dimension + "'>";
+                formHtml += "<div class='vectores-grid'>";
+                formHtml += "<div class='grupo-vector'><h2>Vector 1</h2>";
+
+                for (let i = 0; i < dimension; i++) {
+                    const valor1 = parametros.get("v1_" + i) || "";
+                    formHtml += "<div class='campo-vector'><label for='v1_" + i + "'>Elemento " + i + "</label><input type='number' id='v1_" + i + "' name='v1_" + i + "' value='" + valor1 + "' required></div>";
+                }
+
+                formHtml += "</div>";
+                formHtml += "<div class='grupo-vector'><h2>Vector 2</h2>";
+
+                for (let i = 0; i < dimension; i++) {
+                    const valor2 = parametros.get("v2_" + i) || "";
+                    formHtml += "<div class='campo-vector'><label for='v2_" + i + "'>Elemento " + i + "</label><input type='number' id='v2_" + i + "' name='v2_" + i + "' value='" + valor2 + "' required></div>";
+                }
+
+                formHtml += "</div></div>";
+                formHtml += "<button type='submit'>Mostrar suma</button>";
+                formHtml += "</form>";
+                document.write(formHtml);
+
+                let vector1 = [];
+                let vector2 = [];
+                let datosCompletos = true;
+
+                for (let i = 0; i < dimension; i++) {
+                    const valor1 = parseFloat(parametros.get("v1_" + i));
+                    const valor2 = parseFloat(parametros.get("v2_" + i));
+
+                    if (isNaN(valor1) || isNaN(valor2)) {
+                        datosCompletos = false;
+                        break;
+                    }
+
+                    vector1.push(valor1);
+                    vector2.push(valor2);
+                }
+
+                if (datosCompletos && vector1.length === dimension && vector2.length === dimension) {
+                    const suma = vector1.map(function (valor, indice) {
+                        return valor + vector2[indice];
+                    });
+
+                    document.write("<div class='resultado'>");
+                    document.write("<p><b>Vector 1:</b> [" + vector1.join(", ") + "]</p>");
+                    document.write("<p><b>Vector 2:</b> [" + vector2.join(", ") + "]</p>");
+                    document.write("<p><b>Suma:</b> [" + suma.join(", ") + "]</p>");
+                    document.write("</div>");
+                }
+            }
+        </script>
+    </div>
+
+</body>
+</html>

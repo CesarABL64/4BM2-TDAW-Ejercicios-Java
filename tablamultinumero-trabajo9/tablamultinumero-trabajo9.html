@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de multiplicar</title>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f7f9ff 0%, #e7eefc 100%);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .mt-8 {
+            margin-top: 4rem;
+        }
+
+        .contenedor {
+            width: min(92%, 480px);
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1.2rem;
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 10px 24px rgba(22, 45, 87, 0.14);
+        }
+
+        .titulo {
+            margin: 0 0 1rem;
+            text-align: center;
+            color: #1d3557;
+            font-weight: 700;
+        }
+
+        .tabla-multiplicar {
+            margin-bottom: 0;
+            text-align: center;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tabla-multiplicar thead th {
+            background-color: #1d3557;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+        }
+
+        .tabla-multiplicar td {
+            font-weight: 600;
+            color: #25364f;
+        }
+    </style>
+    </script>
+</head>
+<body>
+    <div class="contenedor mt-8">
+        <h1 class="titulo">Tabla de multiplicar</h1>
+        <table class="table table-striped tabla-multiplicar">
+            <thead>
+                <tr>
+                    <th>Operación</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla"></tbody>
+        </table>
+    </div>
+
+    <script type="text/javascript">
+        let numero1 = parseInt(prompt("Ingrese el número cuya tabla desea visualizar: "));
+        let numero2 = parseInt(prompt("Ingrese el número de la tabla máxima: "));
+        let cuerpo = document.getElementById("cuerpoTabla");
+
+        if (isNaN(numero1) || isNaN(numero2)) {
+            cuerpo.innerHTML = "<tr><td colspan='2'>Ingrese números válidos.</td></tr>";
+        }
+        else if (numero1 <= -1 || numero2 <= -1) {
+            cuerpo.innerHTML = "<tr><td colspan='2'>Ingrese números positivos.</td></tr>";
+        }
+        else {
+            let filas = "";
+            for (let i = 0; i <= numero2; i++) {
+                filas += "<tr><td>" + numero1 + " x " + i + "</td><td>" + (numero1 * i) + "</td></tr>";
+            }
+            cuerpo.innerHTML = filas;
+        }
+    </script>
+</body>
+</html>

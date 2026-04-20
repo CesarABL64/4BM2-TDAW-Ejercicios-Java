@@ -1,0 +1,45 @@
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #f7f9ff 0%, #e7eefc 100%);
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.mt-8 {
+	margin-top: 4rem;
+}
+
+.contenedor {
+	width: min(92%, 980px);
+	margin-left: auto;
+	margin-right: auto;
+	padding: 1.2rem;
+	background-color: #ffffff;
+	border-radius: 14px;
+	box-shadow: 0 10px 24px rgba(22, 45, 87, 0.14);
+}
+
+.titulo {
+	margin: 0 0 1rem;
+	text-align: center;
+	color: #1d3557;
+	font-weight: 700;
+}
+
+.tabla-multiplicar {
+	margin-bottom: 0;
+	text-align: center;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.tabla-multiplicar thead th {
+	background-color: #1d3557;
+	color: #ffffff;
+	letter-spacing: 0.4px;
+}
+
+.tabla-multiplicar td {
+	font-weight: 600;
+	color: #25364f;
+}

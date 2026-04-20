@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo 11</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #1f2937;
+        }
+
+        .contenedor {
+            max-width: 620px;
+            margin: 60px auto;
+            background-color: #ffffff;
+            border: 1px solid #dbe2ea;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .resumen {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+
+        th,
+        td {
+            border: 1px solid #dbe2ea;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #eef3f9;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Trabajo 11</h1>
+        <script type="text/Javascript">
+            let arreglonumero = [];
+            let mayor;
+            let posicion;
+            alert("Ingrese la cantidad de números para almacenarlos en un arreglo");
+            let cantidad = parseInt(prompt("Ingrese la cantidad de números para almacenarlos en un arreglo: "));
+            for (let i = 0; i < cantidad; i++) {
+                let numero = parseInt(prompt("Ingrese un número: "));
+
+                if (isNaN(numero)) {
+                    alert("Ingrese un número válido");
+                    i--;
+                }
+                else {
+                    arreglonumero.push(numero);
+                    if (i == 0) {
+                        mayor = numero;
+                        posicion = i;
+                    }
+                    else if (numero > mayor) {
+                        mayor = numero;
+                        posicion = i;
+                    }
+                }
+            }
+            if (!isNaN(cantidad) && cantidad > 0 && arreglonumero.length > 0) {
+                let filaNumeros = "";
+                let filaPosiciones = "";
+
+                for (let i = 0; i < arreglonumero.length; i++) {
+                    filaNumeros += "<td>" + arreglonumero[i] + "</td>";
+                    filaPosiciones += "<td>" + i + "</td>";
+                }
+
+                document.write("<table><tbody>");
+                document.write("<tr><th>Números ingresados</th>" + filaNumeros + "</tr>");
+                document.write("<tr><th>Posición</th>" + filaPosiciones + "</tr>");
+                document.write("</tbody></table>");
+                document.write("<p class='resumen'>El número mayor es: " + mayor + " y está en la posición: " + posicion + "</p>");
+            }
+            else {
+                document.write("<p class='resumen'>No se ingresaron datos válidos para mostrar en la tabla.</p>");
+            }
+        </script>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo 14</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #1f2937;
+        }
+
+        .contenedor {
+            max-width: 760px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            border: 1px solid #dbe2ea;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: fit-content;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2563eb;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .vectores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .grupo-vector {
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+            background-color: #f8fafc;
+        }
+
+        .grupo-vector h2 {
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+
+        .campo-vector {
+            margin-bottom: 10px;
+        }
+
+        #resultado {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #eef4ff;
+        }
+
+        .resultado {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #eef4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Características de un texto</h1>
+
+        <form method="get">
+            <div>
+                <label for="texto">Ingrese el texto:</label>
+                <input type="text" id="texto" name="texto" required>
+            </div>
+            <button type="submit">Mostrar características</button>
+        </form>
+
+        <script type="text/javascript">
+            const parametros = new URLSearchParams(window.location.search);
+            const texto = parametros.get("texto");
+
+            if (texto) {
+                const longitud = texto.length;
+                const textoMayusculas = texto.toUpperCase();
+                const textoMinusculas = texto.toLowerCase();
+
+                document.write("<div class='resultado'>");
+                document.write("<p><b>Texto ingresado:</b> " + texto + "</p>");
+                document.write("<p><b>Longitud:</b> " + longitud + "</p>");
+                document.write("<p><b>En mayúsculas:</b> " + textoMayusculas + "</p>");
+                document.write("<p><b>En minúsculas:</b> " + textoMinusculas + "</p>");
+                document.write("</div>");
+            }
+        </script>
+    </div>
+
+</body>
+</html>
